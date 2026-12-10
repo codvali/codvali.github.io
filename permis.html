@@ -12,8 +12,8 @@
     min-height: 100vh; display: flex; align-items: center;
     justify-content: center; color: #e8eef4; padding: 24px 0;
   }
-  .card { text-align: center; padding: 40px; max-width: 560px; }
-  .logo { font-size: 48px; font-weight: 800; letter-spacing: 6px;
+  .card { text-align: center; padding: 40px; max-width: 560px; width: 100%; }
+  .logo { font-size: clamp(32px, 9vw, 48px); font-weight: 800; letter-spacing: 6px;
           color: #eaf3fb; margin-bottom: 8px; }
   .logo span { color: #6ec1e4; }
   .tag { font-size: 14px; letter-spacing: 6px; color: #6ec1e4;
@@ -22,6 +22,13 @@
           line-height: 1.6; font-size: 15px; }
   .feat { text-align: left; margin: 0 auto 32px; max-width: 440px;
           color: #b8c4cf; font-size: 14px; line-height: 2; }
+  @media (max-width: 480px) {
+    .card { padding: 24px 16px; }
+    .logo { letter-spacing: 3px; }
+    .tag { letter-spacing: 3px; font-size: 12px; }
+    .feat { font-size: 13px; line-height: 1.8; }
+    .dl { width: 100%; padding: 14px 12px; }
+  }
   .feat li { list-style: none; }
   .feat li::before { content: "✔ "; color: #6ec1e4; }
   .dl {

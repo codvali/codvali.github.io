@@ -13,10 +13,15 @@
     justify-content: center; color: #e8eef4;
   }
   .card { text-align: center; padding: 40px; }
-  .logo { font-size: 72px; font-weight: 800; letter-spacing: 12px;
+  .logo { font-size: clamp(44px, 16vw, 72px); font-weight: 800; letter-spacing: 12px;
           color: #eaf3fb; margin-bottom: 8px; }
   .tag { font-size: 15px; letter-spacing: 8px; color: #6ec1e4;
          margin-bottom: 48px; }
+  @media (max-width: 480px) {
+    .card { padding: 24px 16px; }
+    .logo { letter-spacing: 6px; }
+    .tag { letter-spacing: 4px; font-size: 12px; }
+  }
   .desc { color: #9aa8b5; max-width: 420px; margin: 0 auto 40px;
           line-height: 1.6; font-size: 15px; }
   .links a {

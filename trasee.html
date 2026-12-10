@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trasee Montane — Hărți și trasee marcate din România</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #12271a 0%, #040a06 100%);
+    min-height: 100vh; display: flex; align-items: center;
+    justify-content: center; color: #e8f0ea; padding: 24px 0;
+  }
+  .card { text-align: center; padding: 40px; max-width: 560px; width: 100%; }
+  .logo { font-size: clamp(32px, 9vw, 48px); font-weight: 800; letter-spacing: 6px;
+          color: #eef7ef; margin-bottom: 8px; }
+  .logo span { color: #66bb6a; }
+  .tag { font-size: 14px; letter-spacing: 6px; color: #66bb6a;
+         margin-bottom: 32px; }
+  .desc { color: #9ab5a3; margin: 0 auto 24px;
+          line-height: 1.6; font-size: 15px; }
+  .feat { text-align: left; margin: 0 auto 32px; max-width: 440px;
+          color: #b8cfc0; font-size: 14px; line-height: 2; }
+  @media (max-width: 480px) {
+    .card { padding: 24px 16px; }
+    .logo { letter-spacing: 3px; }
+    .tag { letter-spacing: 3px; font-size: 12px; }
+    .feat { font-size: 13px; line-height: 1.8; }
+    .dl { width: 100%; padding: 14px 12px; }
+  }
+  .feat li { list-style: none; }
+  .feat li::before { content: "✔ "; color: #66bb6a; }
+  .dl {
+    display: inline-block; background: #66bb6a; color: #041006;
+    font-weight: 700; font-size: 16px; text-decoration: none;
+    padding: 14px 36px; border-radius: 10px; margin-bottom: 12px;
+    transition: background .2s;
+  }
+  .dl:hover { background: #8fd492; }
+  .meta { color: #4a5e50; font-size: 12px; margin-bottom: 40px; }
+  .note { color: #7a9482; font-size: 12px; max-width: 440px;
+          margin: 0 auto 32px; line-height: 1.6; }
+  .links a {
+    color: #66bb6a; text-decoration: none; margin: 0 16px;
+    font-size: 14px; border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .links a:hover { border-color: #66bb6a; }
+  .foot { margin-top: 48px; color: #4a5e50; font-size: 12px;
+          letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">TRASEE <span>MONTANE</span></div>
+    <div class="tag">MUNȚII ROMÂNIEI · OFFLINE</div>
+    <p class="desc">
+      1.625 de trasee marcate din munții României — cu cabane, vârfuri,
+      izvoare și refugii. Hartă offline, urmărire GPS și export GPX.
+    </p>
+    <ul class="feat">
+      <li>1.625 trasee marcate — bandă, cruce, triunghi, punct</li>
+      <li>57+ masive: Făgăraș, Bucegi, Retezat, Piatra Craiului, Apuseni…</li>
+      <li>9.400+ puncte de interes: 6.272 vârfuri, 809 izvoare, 444 peșteri</li>
+      <li>Hartă vectorială offline — descarci o dată, merge fără semnal</li>
+      <li>Înregistrare traseu GPS + export GPX (Garmin/Strava)</li>
+    </ul>
+    <a class="dl" href="trasee-montane.apk">⬇ Descarcă pentru Android</a>
+    <div class="meta">APK · ~74 MB · Android 7.0+ · v1.0</div>
+    <p class="note">
+      După descărcare, Android poate cere „Permite instalarea din această
+      sursă" — e normal pentru aplicații instalate direct.
+      La prima deschidere poți descărca harta offline a României (421 MB).
+      Date din OpenStreetMap — verifică mereu starea marcajelor și vremea
+      înainte de plecare.
+    </p>
+    <div class="links">
+      <a href="trasee-privacy.html">Politica de Confidențialitate</a>
+      <a href="mailto:condeivalentin168@gmail.com">Contact</a>
+    </div>
+    <div class="foot">© 2026 CONDEI VALENTIN · VOENSYS</div>
+  </div>
+</body>
+</html>

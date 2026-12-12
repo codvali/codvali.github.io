@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOYA Fish — Bălți, lacuri și pescuit în România</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #0d2136 0%, #03080d 100%);
+    min-height: 100vh; display: flex; align-items: center;
+    justify-content: center; color: #e8f0f5; padding: 24px 0;
+  }
+  .card { text-align: center; padding: 40px; max-width: 560px; width: 100%; }
+  .logo { font-size: clamp(32px, 9vw, 48px); font-weight: 800; letter-spacing: 6px;
+          color: #eef4f7; margin-bottom: 8px; }
+  .logo span { color: #5fb3e8; }
+  .tag { font-size: 14px; letter-spacing: 6px; color: #5fb3e8;
+         margin-bottom: 32px; }
+  .desc { color: #9ab0be; margin: 0 auto 24px;
+          line-height: 1.6; font-size: 15px; }
+  .feat { text-align: left; margin: 0 auto 32px; max-width: 440px;
+          color: #b8cdd9; font-size: 14px; line-height: 2; }
+  @media (max-width: 480px) {
+    .card { padding: 24px 16px; }
+    .logo { letter-spacing: 3px; }
+    .tag { letter-spacing: 3px; font-size: 12px; }
+    .feat { font-size: 13px; line-height: 1.8; }
+    .dl { width: 100%; padding: 14px 12px; }
+  }
+  .feat li { list-style: none; }
+  .feat li::before { content: "✔ "; color: #5fb3e8; }
+  .dl {
+    display: inline-block; background: #5fb3e8; color: #04101c;
+    font-weight: 700; font-size: 16px; text-decoration: none;
+    padding: 14px 36px; border-radius: 10px; margin-bottom: 12px;
+    transition: background .2s;
+  }
+  .dl:hover { background: #8fcdf0; }
+  .meta { color: #4a5a66; font-size: 12px; margin-bottom: 40px; }
+  .note { color: #7a8fa0; font-size: 12px; max-width: 440px;
+          margin: 0 auto 32px; line-height: 1.6; }
+  .links a {
+    color: #5fb3e8; text-decoration: none; margin: 0 16px;
+    font-size: 14px; border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .links a:hover { border-color: #5fb3e8; }
+  .foot { margin-top: 48px; color: #4a5a66; font-size: 12px;
+          letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">VOYA <span>FISH</span></div>
+    <div class="tag">APELE ROMÂNIEI · OFFLINE</div>
+    <p class="desc">
+      Toate apele pescuibile ale României pe o singură hartă —
+      bălți private cu fișe, lacuri, râuri, zone de pescuit,
+      magazine, cazare și restaurante în apropiere.
+    </p>
+    <ul class="feat">
+      <li>22.000+ puncte: lacuri, râuri, zone de pescuit autorizate</li>
+      <li>Bălți private cu fișe: tarife, specii, reguli, telefon</li>
+      <li>Prognoză solunară: faze ale lunii + perioade majore/minore</li>
+      <li>Hartă + rutare auto offline — merge și în Delta, fără semnal</li>
+      <li>Cazare și restaurante lângă fiecare apă (poziția ta GPS)</li>
+      <li>Magazine de pescuit și pontaie marcate pe hartă</li>
+    </ul>
+    <a class="dl" href="https://github.com/codvali/trasee-assets/releases/download/v1.0/voya-fish.apk">⬇ Descarcă pentru Android</a>
+    <div class="meta">APK · ~100 MB · Android 7.0+ · v1.0</div>
+    <p class="note">
+      După descărcare, Android poate cere „Permite instalarea din această
+      sursă" — e normal pentru aplicații instalate direct.
+      La prima deschidere poți descărca harta offline (421 MB) și graful
+      de rutare auto offline (120 MB) din Setări.
+      Date din OpenStreetMap și surse publice de pescuit — verifică mereu
+      regulile bălții și permisul ANADSPA înainte de partidă.
+    </p>
+    <div class="links">
+      <a href="fish-privacy.html">Politica de Confidențialitate</a>
+      <a href="mailto:condeivalentin168@gmail.com">Contact</a>
+    </div>
+    <div class="foot">© 2026 CONDEI VALENTIN · VOENSYS</div>
+  </div>
+</body>
+</html>

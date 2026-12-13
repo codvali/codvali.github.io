@@ -66,6 +66,16 @@
       <li>Hartă vectorială offline — descarci o dată, merge fără semnal</li>
       <li>Înregistrare traseu GPS + export GPX (Garmin/Strava)</li>
     </ul>
+    <div id="sos" style="display:none;background:#3a1212;border:1px solid #ef5350;
+         border-radius:10px;padding:16px;margin:0 auto 24px;max-width:440px;">
+      <div style="color:#ef5350;font-weight:700;letter-spacing:2px;margin-bottom:8px;">
+        ⚠ ALERTĂ SOS PRIMITĂ
+      </div>
+      <div id="sosCoords" style="font-size:22px;font-weight:700;color:#fff;
+           letter-spacing:1px;margin-bottom:10px;"></div>
+      <div id="sosCopy" style="color:#ffb0ad;font-size:13px;cursor:pointer;
+           text-decoration:underline;">atinge pentru a copia coordonatele</div>
+    </div>
     <div class="dl" style="background:#243028;color:#8fa495;cursor:default;">În curând pe Google Play</div>
     <div class="meta">Android 7.0+ · Dezvoltat de <strong>Condei Valentin · VOENSYS</strong></div>
     <p class="note">
@@ -89,5 +99,20 @@
     </div>
     <div class="foot">© 2026 CONDEI VALENTIN · VOENSYS</div>
   </div>
+<script>
+(function () {
+  var m = /[?&]sos=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(location.search);
+  if (!m) return;
+  var box = document.getElementById('sos');
+  var coords = document.getElementById('sosCoords');
+  var txt = m[1] + ', ' + m[2];
+  coords.textContent = txt;
+  box.style.display = 'block';
+  document.getElementById('sosCopy').addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    this.textContent = 'copiat ✔';
+  });
+})();
+</script>
 </body>
 </html>

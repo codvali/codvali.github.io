@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Marele Pescar",
+    "text": "Magazin de pescuit — momeală, momeli, scule",
+    "lat": 44.421071,
+    "lon": 26.106939,
+    "radiusKm": 8
+  },
+  {
+    "name": "Balta Sărulești",
+    "text": "Baltă legendară pentru crap — cazare disponibilă",
+    "lat": 44.4167,
+    "lon": 26.65,
+    "radiusKm": 10
+  }
+]

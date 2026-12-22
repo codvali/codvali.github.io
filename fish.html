@@ -3,94 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOYA Fish — Bălți, lacuri și pescuit în România</title>
+<title>VOYA Fish — Harta pescarului român</title>
+<meta name="description" content="VOYA Fish — hartă offline a apelor pescuibile din România, reguli legale pe specie, AI care recunoaște peștele din poză, jurnal de capturi și SOS.">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(135deg, #0d2136 0%, #03080d 100%);
-    min-height: 100vh; display: flex; align-items: center;
-    justify-content: center; color: #e8f0f5; padding: 24px 0;
+    background: linear-gradient(160deg, #0b2239 0%, #06121f 60%, #04080d 100%);
+    min-height: 100vh; color: #e8eef4;
   }
-  .card { text-align: center; padding: 40px; max-width: 560px; width: 100%; }
-  .logo { font-size: clamp(32px, 9vw, 48px); font-weight: 800; letter-spacing: 6px;
-          color: #eef4f7; margin-bottom: 8px; }
-  .logo span { color: #5fb3e8; }
-  .tag { font-size: 14px; letter-spacing: 6px; color: #5fb3e8;
-         margin-bottom: 32px; }
-  .desc { color: #9ab0be; margin: 0 auto 24px;
-          line-height: 1.6; font-size: 15px; }
-  .feat { text-align: left; margin: 0 auto 32px; max-width: 440px;
-          color: #b8cdd9; font-size: 14px; line-height: 2; }
-  @media (max-width: 480px) {
-    .card { padding: 24px 16px; }
-    .logo { letter-spacing: 3px; }
-    .tag { letter-spacing: 3px; font-size: 12px; }
-    .feat { font-size: 13px; line-height: 1.8; }
-    .dl { width: 100%; padding: 14px 12px; }
-  }
-  .feat li { list-style: none; }
-  .feat li::before { content: "✔ "; color: #5fb3e8; }
-  .dl {
-    display: inline-block; background: #5fb3e8; color: #04101c;
-    font-weight: 700; font-size: 16px; text-decoration: none;
-    padding: 14px 36px; border-radius: 10px; margin-bottom: 12px;
-    transition: background .2s;
-  }
-  .dl:hover { background: #8fcdf0; }
-  .meta { color: #4a5a66; font-size: 12px; margin-bottom: 40px; }
-  .note { color: #7a8fa0; font-size: 12px; max-width: 440px;
-          margin: 0 auto 32px; line-height: 1.6; }
-  .links a {
-    color: #5fb3e8; text-decoration: none; margin: 0 16px;
-    font-size: 14px; border-bottom: 1px solid transparent;
-    transition: border-color .2s;
-  }
-  .links a:hover { border-color: #5fb3e8; }
-  .foot { margin-top: 48px; color: #4a5a66; font-size: 12px;
-          letter-spacing: 1px; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 40px; }
+  .hero { display: block; margin: 0 auto 28px; max-width: 380px; width: 100%;
+          border-radius: 20px; border: 1px solid rgba(62,139,196,.3);
+          box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+  .logo { font-size: clamp(40px, 12vw, 64px); font-weight: 800; letter-spacing: 6px;
+          color: #eaf3fb; text-align: center; }
+  .logo span { color: #3fb0e8; }
+  .tag { text-align: center; font-size: 15px; letter-spacing: 5px;
+         color: #6ec1e4; margin: 6px 0 40px; }
+  .desc { color: #aebccb; text-align: center; line-height: 1.65;
+          font-size: 16px; margin-bottom: 36px; }
+  .feats { display: grid; gap: 12px; margin-bottom: 40px; }
+  .f { background: rgba(62,139,196,.08); border: 1px solid rgba(62,139,196,.22);
+       border-radius: 14px; padding: 14px 18px; font-size: 15px; line-height: 1.5; }
+  .f b { color: #9fd7f5; display: block; margin-bottom: 2px; }
+  .cta { text-align: center; margin: 44px 0 20px; }
+  .btn { display: inline-block; background: #1f7cc4; color: #fff;
+         font-weight: 700; font-size: 17px; padding: 15px 34px;
+         border-radius: 14px; text-decoration: none;
+         box-shadow: 0 6px 24px rgba(31,124,196,.35); }
+  .btn:hover { background: #2a90d8; }
+  .note { text-align: center; color: #6c7d8d; font-size: 13px; margin-top: 14px; }
+  .links { text-align: center; margin-top: 44px; }
+  .links a { color: #6ec1e4; text-decoration: none; margin: 0 14px;
+             font-size: 14px; border-bottom: 1px solid transparent; }
+  .links a:hover { border-color: #6ec1e4; }
+  .foot { margin-top: 48px; text-align: center; color: #44545f;
+          font-size: 12px; letter-spacing: 1px; }
 </style>
 </head>
 <body>
-  <div class="card">
+  <div class="wrap">
+    <img class="hero" src="feature-graphic-1024x500.png"
+         alt="VOYA Fish — pescuit în România">
     <div class="logo">VOYA <span>FISH</span></div>
-    <div class="tag">APELE ROMÂNIEI · OFFLINE</div>
+    <div class="tag">HARTA PESCARULUI ROMÂN</div>
     <p class="desc">
-      Toate apele pescuibile ale României pe o singură hartă —
-      bălți private cu fișe, lacuri, râuri, zone de pescuit,
-      magazine, cazare și restaurante în apropiere.
+      Toate apele pescuibile ale României, regulile legale pe specie
+      și un AI care îți spune ce ai prins — offline, fără cont,
+      făcută de pescari pentru pescari.
     </p>
-    <ul class="feat">
-      <li>22.000+ puncte: lacuri, râuri, zone de pescuit autorizate</li>
-      <li>Bălți private cu fișe: tarife, specii, reguli, telefon</li>
-      <li>Prognoză solunară: faze ale lunii + perioade majore/minore</li>
-      <li>Hartă + rutare auto offline — merge și în Delta, fără semnal</li>
-      <li>Cazare și restaurante lângă fiecare apă (poziția ta GPS)</li>
-      <li>Magazine de pescuit și pontaie marcate pe hartă</li>
-    </ul>
-    <div class="dl" style="background:#20303e;color:#8fa8bb;cursor:default;">În curând pe Google Play</div>
-    <div class="meta">Android 7.0+ · Dezvoltat de <strong>Condei Valentin · VOENSYS</strong></div>
-    <p class="note">
-      La prima deschidere poți descărca harta offline (421 MB) și graful
-      de rutare auto offline (120 MB) din Setări.
-      Date din OpenStreetMap și surse publice de pescuit — verifică mereu
-      regulile bălții și permisul ANADSPA înainte de partidă.
-    </p>
-    <div style="margin-bottom:20px;">
-      <div style="font-size:11px;letter-spacing:4px;color:#4a5a6a;margin-bottom:14px;">
-        ALTE APLICAȚII DE LA ACELAȘI CREATOR
-      </div>
-      <div class="links">
-        <a href="index.html">Ether →</a>
-        <a href="permis.html">Permis Din Prima →</a>
-        <a href="trasee.html">Trasee Montane →</a>
-      </div>
+    <div class="feats">
+      <div class="f"><b>🤖 „Ce-am prins?" — AI on-device</b>
+        Fotografiezi peștele, aplicația recunoaște specia și îți spune
+        imediat dacă e legal să-l păstrezi (dimensiune minimă + prohibiție).</div>
+      <div class="f"><b>🗺️ 22.000+ locuri, 100% offline</b>
+        Bălți cu tarife și reguli, râuri, hotare AJVPS, magazine,
+        cazare — harta României și rutarea auto merg fără semnal, și în Deltă.</div>
+      <div class="f"><b>⚖️ Reguli legale pe 45+ specii</b>
+        Dimensiuni minime din Ordinul MADR 304/2023, prohibiții pe ape,
+        estimarea greutății din lungime, directorul celor 127 de asociații.</div>
+      <div class="f"><b>📋 Jurnal + SOS + solunar</b>
+        Fișa de captură cu poză și GPS, SOS prin SMS cu coordonatele,
+        ferestre solunare, cotele Dunării live și alarmă de ancoră.</div>
+    </div>
+    <div class="cta">
+      <!-- INLOCUIESTE cu linkul de opt-in „Closed testing" din Play Console -->
+      <a class="btn" href="#">Devino tester</a>
+      <div class="note">Beta pe Google Play — înscrie-te și testezi primul.</div>
     </div>
     <div class="links">
-      <a href="fish-privacy.html">Politica de Confidențialitate</a>
-      <a href="mailto:condeivalentin168@gmail.com">Contact</a>
+      <a href="fish-privacy.html">Confidențialitate</a>
+      <a href="mailto:condeivalentin2018@gmail.com">Contact</a>
     </div>
-    <div class="foot">© 2026 CONDEI VALENTIN · VOENSYS</div>
+    <div class="foot">VOYA FISH · VOENSYS · Condei Valentin · 2025</div>
   </div>
 </body>
 </html>

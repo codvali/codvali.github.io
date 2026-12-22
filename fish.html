@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VOYA Fish — Harta pescarului român</title>
-<meta name="description" content="VOYA Fish — hartă offline a apelor pescuibile din România, reguli legale pe specie, AI care recunoaște peștele din poză, jurnal de capturi și SOS.">
+<meta name="description" content="VOYA Fish — hartă offline cu 22.000+ ape pescuibile, navigator propriu fără internet, AI care recunoaște peștele din poză, reguli legale pe specie, jurnal de capturi, comunitate și SOS.">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -12,8 +12,8 @@
     background: linear-gradient(160deg, #0b2239 0%, #06121f 60%, #04080d 100%);
     min-height: 100vh; color: #e8eef4;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 40px; }
-  .hero { display: block; margin: 0 auto 28px; max-width: 380px; width: 100%;
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 40px; }
+  .hero { display: block; margin: 0 auto 28px; max-width: 420px; width: 100%;
           border-radius: 20px; border: 1px solid rgba(62,139,196,.3);
           box-shadow: 0 14px 40px rgba(0,0,0,.45); }
   .logo { font-size: clamp(40px, 12vw, 64px); font-weight: 800; letter-spacing: 6px;
@@ -22,12 +22,14 @@
   .tag { text-align: center; font-size: 15px; letter-spacing: 5px;
          color: #6ec1e4; margin: 6px 0 40px; }
   .desc { color: #aebccb; text-align: center; line-height: 1.65;
-          font-size: 16px; margin-bottom: 36px; }
-  .feats { display: grid; gap: 12px; margin-bottom: 40px; }
+          font-size: 16px; margin-bottom: 40px; }
+  .cat { color: #3fb0e8; font-size: 13px; font-weight: 700; letter-spacing: 3px;
+         margin: 30px 0 12px; text-transform: uppercase; }
+  .feats { display: grid; gap: 12px; }
   .f { background: rgba(62,139,196,.08); border: 1px solid rgba(62,139,196,.22);
        border-radius: 14px; padding: 14px 18px; font-size: 15px; line-height: 1.5; }
   .f b { color: #9fd7f5; display: block; margin-bottom: 2px; }
-  .cta { text-align: center; margin: 44px 0 20px; }
+  .cta { text-align: center; margin: 48px 0 20px; }
   .btn { display: inline-block; background: #1f7cc4; color: #fff;
          font-weight: 700; font-size: 17px; padding: 15px 34px;
          border-radius: 14px; text-decoration: none;
@@ -49,28 +51,103 @@
     <div class="logo">VOYA <span>FISH</span></div>
     <div class="tag">HARTA PESCARULUI ROMÂN</div>
     <p class="desc">
-      Toate apele pescuibile ale României, regulile legale pe specie
-      și un AI care îți spune ce ai prins — offline, fără cont,
-      făcută de pescari pentru pescari.
+      Toate apele pescuibile ale României, navigator auto propriu,
+      AI care recunoaște peștele din poză și regulile legale pe specie —
+      <b style="color:#9fd7f5">100% offline, fără cont, fără abonament</b>.
+      Făcută de pescari, pentru pescari.
     </p>
+
+    <div class="cat">Harta &amp; Navigare</div>
     <div class="feats">
-      <div class="f"><b>🤖 „Ce-am prins?" — AI on-device</b>
-        Fotografiezi peștele, aplicația recunoaște specia și îți spune
-        imediat dacă e legal să-l păstrezi (dimensiune minimă + prohibiție).</div>
-      <div class="f"><b>🗺️ 22.000+ locuri, 100% offline</b>
-        Bălți cu tarife și reguli, râuri, hotare AJVPS, magazine,
-        cazare — harta României și rutarea auto merg fără semnal, și în Deltă.</div>
-      <div class="f"><b>⚖️ Reguli legale pe 45+ specii</b>
-        Dimensiuni minime din Ordinul MADR 304/2023, prohibiții pe ape,
-        estimarea greutății din lungime, directorul celor 127 de asociații.</div>
-      <div class="f"><b>📋 Jurnal + SOS + solunar</b>
-        Fișa de captură cu poză și GPS, SOS prin SMS cu coordonatele,
-        ferestre solunare, cotele Dunării live și alarmă de ancoră.</div>
+      <div class="f"><b>🗺️ 22.000+ locuri pe hartă — 100% offline</b>
+        Bălți cu tarife, telefon și regulament, lacuri, râuri, hotare
+        AJVPS, magazine de pescuit, puncte de lansare — toată România
+        în buzunar, și în Deltă fără semnal.</div>
+      <div class="f"><b>🧭 Navigator auto propriu — merge fără internet</b>
+        Motorul nostru de rutare (nu Google Maps) te duce exact la ponton
+        pe drumuri de pământ și uliți de sat — descarci harta o dată
+        și navighezi oriunde în țară, offline.</div>
+      <div class="f"><b>🏕️ Cazare &amp; restaurante lângă apă</b>
+        15.000+ pensiuni și restaurante în rază de 10 km de bălți —
+        pentru taberele de pescuit cu familia.</div>
+      <div class="f"><b>📍 Înregistrare traseu GPX</b>
+        Apeși „Înregistrez" și traseul tău rămâne salvat — drumul spre
+        locul secret e al tău, exportabil oricând.</div>
     </div>
+
+    <div class="cat">AI — „Ce-am prins?"</div>
+    <div class="feats">
+      <div class="f"><b>🤖 Recunoaște specia dintr-o poză</b>
+        Fotografiezi peștele, modelul AI de pe telefon (fără internet!)
+        îți dă top-3 specii cu procente. Șalău, crap, somn, știucă,
+        caras, biban și restul — 18 specii în v1.</div>
+      <div class="f"><b>⚖️ Verdict legal instant</b>
+        Imediat sub detecție: dimensiunea minimă legală și dacă e
+        prohibiție — știi pe loc dacă îl păstrezi sau îl eliberezi.</div>
+      <div class="f"><b>📚 Se antrenează din capturile TALE</b>
+        Confirmi specia corectă → poza ta antrenează următoarea
+        versiune a modelului. Fiecare tester face AI-ul mai bun.</div>
+    </div>
+
+    <div class="cat">Legislație &amp; Planificare</div>
+    <div class="feats">
+      <div class="f"><b>⚖️ Reguli legale pe 45+ specii</b>
+        Dimensiuni minime din Ordinul MADR 304/2023 (actualizate),
+        specii protejate cu eliberare obligatorie, prohibiții.</div>
+      <div class="f"><b>🏋️ Estimarea greutății din lungime</b>
+        Curbe calibrate pe măsurători reale din România — măsori
+        peștele, aplicația îți spune greutatea fără cântar.</div>
+      <div class="f"><b>🎫 Permisul ANPA în portofel</b>
+        Fișa digitală a permisului de pescuit, mereu la îndemână
+        la control.</div>
+      <div class="f"><b>🏛️ Directorul asociațiilor de pescuit</b>
+        Cele 127 de organizații AJVPS cu datele lor de contact.</div>
+    </div>
+
+    <div class="cat">Pescuit inteligent</div>
+    <div class="feats">
+      <div class="f"><b>🎯 Scor de pescuit 0–100 pe specie</b>
+        Cât de activ e fiecare pește ACUM — meteo, presiune,
+        fază lunară — îți alegi ziua și specia țintă.</div>
+      <div class="f"><b>🌙 Ferestre solunare + meteo</b>
+        Perioadele majore/minore de activitate și prognoza
+        pentru coordonatele exacte ale bălții.</div>
+      <div class="f"><b>🌊 Dunărea LIVE</b>
+        Cotele reale AFDJ pe stații, temperatura apei și
+        tendința (crește/scade) — esențial pentru șalău și somn.</div>
+      <div class="f"><b>📓 Jurnalul de capturi</b>
+        Fișă completă: specie, lungime, greutate estimată, poză, GPS.
+        Istoricul tău de pescar, mereu cu tine.</div>
+    </div>
+
+    <div class="cat">Comunitate &amp; Siguranță</div>
+    <div class="feats">
+      <div class="f"><b>👥 Feed-ul pescarilor</b>
+        Poze de capturi de la bălțile din jurul tău, postezi și tu
+        direct din fișa locului — prinde rădăcinile comunității.</div>
+      <div class="f"><b>🆘 SOS prin mesaje cu GPS</b>
+        Un singur buton trimite coordonatele tale exacte contactului
+        de urgență — funcționează și fără date, doar cu semnal GSM.</div>
+      <div class="f"><b>⚓ Alarmă &amp; widget</b>
+        Notificări utile și widget pe ecranul principal cu
+        informațiile zilei de pescuit.</div>
+    </div>
+
+    <div class="cat">Filosofia aplicației</div>
+    <div class="feats">
+      <div class="f"><b>🔒 Datele tale rămân la tine</b>
+        Fără cont, fără tracking. GPS-ul, pozele și traseele nu
+        părăsesc telefonul — postezi în Comunitate doar ce alegi tu.</div>
+      <div class="f"><b>📴 Offline-first, by design</b>
+        Harta, navigatorul, AI-ul, regulile și jurnalul funcționează
+        fără internet. În Deltă, în munți, oriunde e peștele.</div>
+    </div>
+
     <div class="cta">
       <!-- INLOCUIESTE cu linkul de opt-in „Closed testing" din Play Console -->
       <a class="btn" href="#">Devino tester</a>
-      <div class="note">Beta pe Google Play — înscrie-te și testezi primul.</div>
+      <div class="note">Beta pe Google Play — înscrie-te și testezi primul.<br>
+      Confirmările tale de specii antrenează următorul model AI.</div>
     </div>
     <div class="links">
       <a href="fish-privacy.html">Confidențialitate</a>

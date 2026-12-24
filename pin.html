@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VOYA Fish — locație primită</title>
 <meta name="description" content="Un prieten ți-a trimis o locație de pescuit din VOYA Fish.">
+<meta property="og:title" content="VOYA Fish — locație de pescuit">
+<meta property="og:description" content="Un prieten ți-a trimis o locație de pescuit. Deschide în VOYA Fish.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://codvali.github.io/feature-graphic-1024x500.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -14,7 +19,9 @@
   }
   .wrap { max-width: 560px; margin: 0 auto; padding: 32px 18px 40px; }
   .logo { font-size: 30px; font-weight: 800; letter-spacing: 4px;
-          color: #eaf3fb; text-align: center; }
+          color: #eaf3fb; text-align: center; display: flex;
+          align-items: center; justify-content: center; gap: 12px; }
+  .logo img { width: 44px; height: 44px; border-radius: 12px; }
   .logo span { color: #3fb0e8; }
   .tag { text-align: center; font-size: 11px; letter-spacing: 4px;
          color: #6ec1e4; margin: 4px 0 22px; }
@@ -35,7 +42,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="logo">VOYA <span>FISH</span></div>
+  <div class="logo"><img src="icon-512.png" alt="VOYA Fish">VOYA <span>FISH</span></div>
   <div class="tag">LOCAȚIE DE PESCUIT</div>
   <div class="card">
     <div class="name" id="nm">Locație partajată</div>
@@ -65,8 +72,9 @@
   const deep = 'voyafish://pin?lat=' + lat + '&lon=' + lon +
     '&n=' + encodeURIComponent(name);
   document.getElementById('open').href = deep;
-  document.getElementById('store').href =
-    'https://play.google.com/store/apps/details?id=ro.voensys.fish';
+  // Până la lansarea pe Play trimitem la pagina de tester;
+  // după lansare schimbăm în store/apps/details?id=ro.voensys.fish
+  document.getElementById('store').href = 'fish.html';
 </script>
 </body>
 </html>

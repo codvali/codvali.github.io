@@ -41,6 +41,22 @@
          border-radius: 14px; text-decoration: none;
          box-shadow: 0 6px 24px rgba(31,124,196,.35); }
   .btn:hover { background: #2a90d8; }
+  .btn-hero { font-size: 20px; padding: 18px 44px; border-radius: 16px;
+              animation: pulse 2.4s ease-in-out infinite; }
+  .btn-ghost { background: transparent; border: 2px solid #3fb0e8;
+               color: #9fd7f5; margin-left: 12px; }
+  .btn-ghost:hover { background: rgba(63,176,232,.12); }
+  .cta-top { text-align: center; margin: 10px 0 44px; }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 6px 24px rgba(31,124,196,.35); }
+    50%     { box-shadow: 0 6px 40px rgba(63,176,232,.75); }
+  }
+  .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+                background: rgba(6,18,31,.92); backdrop-filter: blur(8px);
+                border-top: 1px solid rgba(62,139,196,.3);
+                text-align: center; padding: 10px 16px; }
+  .sticky-cta .btn { font-size: 15px; padding: 12px 28px; }
+  body { padding-bottom: 78px; }
   .note { text-align: center; color: #6c7d8d; font-size: 13px; margin-top: 14px; }
   .links { text-align: center; margin-top: 44px; }
   .links a { color: #6ec1e4; text-decoration: none; margin: 0 14px;
@@ -64,6 +80,13 @@
       plată</b> — plătești o dată, e a ta pentru totdeauna.
       Făcută de pescari, pentru pescari.
     </p>
+
+    <div class="cta-top" id="tester">
+      <a class="btn btn-hero" href="tester.html">🎣 Devino tester — e gratis!</a>
+      <a class="btn btn-ghost" href="fish-privacy.html">Confidențialitate</a>
+      <div class="note" style="margin-top:12px">Beta pe Google Play — 4 pași simpli,<br>
+      instalezi normal din Play Store.</div>
+    </div>
 
     <div class="cat">Harta &amp; Navigare</div>
     <div class="feats">
@@ -161,46 +184,29 @@
         lunar, plătești o dată și rămâne a ta.</div>
     </div>
 
-    <div class="cat">Cum devii tester — pas cu pas</div>
+    <div class="cat">Beta — testează înainte de lansare</div>
     <div class="feats">
-      <div class="f"><b>1. Ne trimiți emailul contului Google</b>
-        Butonul „Devino tester" deschide un email către noi.
-        Trimite adresa cu care ești logat în Play Store pe
-        telefon (de obicei cea de Gmail). Doar atât — nu
-        cerem parole, coduri sau date personale.</div>
-      <div class="f"><b>2. Te adăugăm în lista oficială Google</b>
-        Introducem emailul tău în lista de testeri din
-        Google Play Console — același mecanism oficial pe
-        care îl folosesc toate aplicațiile înainte de lansare.
-        Nu instalăm nimic „pe lângă" Play Store.</div>
-      <div class="f"><b>3. Primești linkul oficial de la Google</b>
-        Îți răspundem cu linkul de opt-in Google Play.
-        Apeși „Devino tester" pe pagina Google — exact ca
-        la orice aplicație beta (WhatsApp, Facebook etc.
-        merg pe același sistem).</div>
-      <div class="f"><b>4. Instalezi normal, din Play Store</b>
-        Aplicația apare pentru tine în Play Store ca orice
-        altă aplicație — cu update-uri automate și toată
-        siguranța Google Play. La lansarea publică treci
-        automat pe versiunea finală.</div>
-      <div class="f"><b>🔒 Zero obligații, zero costuri</b>
-        Testarea e gratuită și poți ieși oricând din
-        program din aceeași pagină de opt-in. Emailul tău
-        e folosit doar pentru lista de testeri — nu îl
-        vindem, nu îl dăm mai departe, nu trimitem spam.</div>
+      <div class="f"><b>🧪 Tester Google Play — 4 pași simpli</b>
+        Trimite emailul contului Google → intrăm în lista oficială
+        → primești link de opt-in → instalezi normal din Play Store.
+        Gratuit, fără obligații — și confirmările tale antrenează AI-ul.</div>
     </div>
 
     <div class="cta">
-      <!-- trimite emailul contului Google — il adaugam in lista de testeri din Play Console -->
-      <a class="btn" href="mailto:condeivalentin2018@gmail.com?subject=Vreau%20sa%20devin%20tester%20VOYA%20Fish">Devino tester</a>
-      <div class="note">Beta pe Google Play — trimite-ne emailul contului tău Google<br>
-      și primești link-ul de instalare. Confirmările tale de specii antrenează AI-ul.</div>
+      <!-- dupa lansare: tester.html → linkul Play Store -->
+      <a class="btn" href="tester.html">🎣 Devino tester</a>
+      <a class="btn btn-ghost" href="fish-privacy.html">Confidențialitate</a>
+      <div class="note">Beta pe Google Play — confirmările tale de specii antrenează AI-ul.</div>
     </div>
     <div class="links">
       <a href="fish-privacy.html">Confidențialitate</a>
       <a href="mailto:condeivalentin2018@gmail.com">Contact</a>
     </div>
     <div class="foot">VOYA FISH · VOENSYS · Condei Valentin · 2026</div>
+  </div>
+
+  <div class="sticky-cta">
+    <a class="btn" href="tester.html">🎣 Devino tester</a>
   </div>
 </body>
 </html>

@@ -12,8 +12,13 @@
     font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
     background: linear-gradient(160deg, #0b2239 0%, #06121f 60%, #04080d 100%);
     min-height: 100vh; color: #e8eef4;
+    overflow-x: hidden;
   }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 48px 24px 40px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 24px 40px; }
+  .hero { display: block; width: 100vw; max-width: 100vw;
+          margin: 0 calc(50% - 50vw) 30px;
+          border-bottom: 1px solid rgba(62,139,196,.3);
+          max-height: 260px; object-fit: cover; }
   .logo { font-size: clamp(34px, 10vw, 52px); font-weight: 800; letter-spacing: 6px;
           color: #eaf3fb; text-align: center; }
   .logo span { color: #3fb0e8; }
@@ -50,6 +55,7 @@
 </head>
 <body>
   <div class="wrap">
+    <img class="hero" src="pike-hero.jpg" alt="VOYA Fish — pescuit în România">
     <div class="logo">VOYA <span>FISH</span></div>
     <div class="tag">DEVINO TESTER — BETA PE GOOGLE PLAY</div>
 

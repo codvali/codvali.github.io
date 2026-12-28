@@ -17,11 +17,23 @@
     font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
     background: linear-gradient(160deg, #0b2239 0%, #06121f 60%, #04080d 100%);
     min-height: 100vh; color: #e8eef4;
+    overflow-x: hidden;
   }
   .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 40px; }
-  .hero { display: block; margin: 0 auto 28px; max-width: 420px; width: 100%;
-          border-radius: 20px; border: 1px solid rgba(62,139,196,.3);
-          box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+  .hero { display: block; width: 100vw; max-width: 100vw;
+          margin: -32px calc(50% - 50vw) 30px;
+          border: none; border-bottom: 1px solid rgba(62,139,196,.3);
+          box-shadow: 0 14px 40px rgba(0,0,0,.45);
+          max-height: 340px; object-fit: cover; }
+  .gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+         gap: 10px; margin: 4px 0 14px; }
+  .gal figure { margin: 0; border-radius: 12px; overflow: hidden;
+                border: 1px solid rgba(62,139,196,.22); position: relative; }
+  .gal img { width: 100%; height: 160px; object-fit: cover; display: block; }
+  .gal figcaption { position: absolute; left: 0; right: 0; bottom: 0;
+                    background: linear-gradient(transparent, rgba(4,10,18,.88));
+                    padding: 20px 10px 8px; font-size: 13px; font-weight: 700;
+                    color: #cfe8f8; }
   .logo { font-size: clamp(40px, 12vw, 64px); font-weight: 800; letter-spacing: 6px;
           color: #eaf3fb; text-align: center; }
   .logo span { color: #3fb0e8; }
@@ -124,6 +136,20 @@
         Confirmi specia corectă → poza ta antrenează următoarea
         versiune a modelului. Fiecare tester face AI-ul mai bun.</div>
     </div>
+
+    <div class="cat">Capturi reale — recunoscute de FishID</div>
+    <div class="gal">
+      <figure><img src="gal-crap.jpg" alt="Crap"><figcaption>Crap</figcaption></figure>
+      <figure><img src="gal-salau.jpg" alt="Șalău"><figcaption>Șalău</figcaption></figure>
+      <figure><img src="gal-somn.jpg" alt="Somn"><figcaption>Somn</figcaption></figure>
+      <figure><img src="gal-stiuca.jpg" alt="Știucă"><figcaption>Știucă</figcaption></figure>
+      <figure><img src="gal-pastrav.jpg" alt="Păstrăv"><figcaption>Păstrăv</figcaption></figure>
+      <figure><img src="gal-mreana.jpg" alt="Mreană"><figcaption>Mreană</figcaption></figure>
+      <figure><img src="gal-biban.jpg" alt="Biban"><figcaption>Biban</figcaption></figure>
+      <figure><img src="gal-caras.jpg" alt="Caras"><figcaption>Caras</figcaption></figure>
+    </div>
+    <div class="note">Poze reale de captură — acestea sunt speciile pe care
+    FishID le recunoaște din poză, direct pe telefon.</div>
 
     <div class="cat">Legislație &amp; Planificare</div>
     <div class="feats">

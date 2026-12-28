@@ -34,8 +34,19 @@
                     background: linear-gradient(transparent, rgba(4,10,18,.88));
                     padding: 20px 10px 8px; font-size: 13px; font-weight: 700;
                     color: #cfe8f8; }
-  .shots { display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 14px;
-           scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .shots-wrap { position: relative; }
+  .arrow { position: absolute; top: 42%; transform: translateY(-50%); z-index: 5;
+           width: 40px; height: 40px; border-radius: 50%; border: none;
+           background: rgba(31,124,196,.9); color: #fff; font-size: 22px;
+           font-weight: 700; cursor: pointer; line-height: 1;
+           box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+  .arrow:hover { background: #2a90d8; }
+  .arrow-l { left: 2px; }
+  .arrow-r { right: 2px; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding: 6px 44px 14px;
+           scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+           scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
   .shots::-webkit-scrollbar { height: 6px; }
   .shots::-webkit-scrollbar-thumb { background: rgba(62,139,196,.35); border-radius: 3px; }
   .shot { flex: 0 0 200px; scroll-snap-align: start; }
@@ -66,9 +77,14 @@
   .btn-hero { font-size: 20px; padding: 18px 44px; border-radius: 16px;
               animation: pulse 2.4s ease-in-out infinite; }
   .btn-ghost { background: transparent; border: 2px solid #3fb0e8;
-               color: #9fd7f5; margin-left: 12px; }
+               color: #9fd7f5; }
   .btn-ghost:hover { background: rgba(63,176,232,.12); }
-  .cta-top { text-align: center; margin: 10px 0 44px; }
+  .cta-top { text-align: center; margin: 10px 0 44px;
+             display: flex; flex-wrap: wrap; gap: 12px;
+             justify-content: center; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px;
+         justify-content: center; align-items: center; }
+  .cta .note { flex-basis: 100%; }
   @keyframes pulse {
     0%,100% { box-shadow: 0 6px 24px rgba(31,124,196,.35); }
     50%     { box-shadow: 0 6px 40px rgba(63,176,232,.75); }
@@ -111,7 +127,8 @@
     </div>
 
     <div class="cat">Aplicația în acțiune — screenshot-uri reale</div>
-    <div class="shots">
+    <div class="shots-wrap">
+    <div class="shots" id="shots">
       <div class="shot"><img src="app-splash.jpg" alt="VOYA Fish"><div class="cap">Bun venit</div></div>
       <div class="shot"><img src="app-dash.jpg" alt="Dashboard"><div class="cap">Dashboard</div></div>
       <div class="shot"><img src="app-harta.jpg" alt="Harta"><div class="cap">Harta + POI-uri</div></div>
@@ -122,6 +139,9 @@
       <div class="shot"><img src="app-reguli.jpg" alt="Reguli"><div class="cap">Reguli &amp; prohibiție</div></div>
       <div class="shot"><img src="app-solunar.jpg" alt="Solunar"><div class="cap">Activitatea peștelui</div></div>
       <div class="shot"><img src="app-permis.jpg" alt="Permis"><div class="cap">Permis &amp; AJVPS</div></div>
+    </div>
+    <button class="arrow arrow-l" onclick="document.getElementById('shots').scrollBy({left:-440,behavior:'smooth'})">‹</button>
+    <button class="arrow arrow-r" onclick="document.getElementById('shots').scrollBy({left:440,behavior:'smooth'})">›</button>
     </div>
 
     <div class="cat">Harta &amp; Navigare</div>

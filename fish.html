@@ -34,6 +34,16 @@
                     background: linear-gradient(transparent, rgba(4,10,18,.88));
                     padding: 20px 10px 8px; font-size: 13px; font-weight: 700;
                     color: #cfe8f8; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 14px;
+           scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .shots::-webkit-scrollbar { height: 6px; }
+  .shots::-webkit-scrollbar-thumb { background: rgba(62,139,196,.35); border-radius: 3px; }
+  .shot { flex: 0 0 200px; scroll-snap-align: start; }
+  .shot img { width: 100%; border-radius: 22px; display: block;
+              border: 2px solid rgba(62,139,196,.4);
+              box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .shot .cap { text-align: center; font-size: 13px; color: #9fd7f5;
+               margin-top: 8px; font-weight: 600; }
   .logo { font-size: clamp(40px, 12vw, 64px); font-weight: 800; letter-spacing: 6px;
           color: #eaf3fb; text-align: center; }
   .logo span { color: #3fb0e8; }
@@ -98,6 +108,20 @@
       <a class="btn btn-ghost" href="fish-privacy.html">Confidențialitate</a>
       <div class="note" style="margin-top:12px">Beta pe Google Play — 4 pași simpli,<br>
       instalezi normal din Play Store.</div>
+    </div>
+
+    <div class="cat">Aplicația în acțiune — screenshot-uri reale</div>
+    <div class="shots">
+      <div class="shot"><img src="app-splash.jpg" alt="VOYA Fish"><div class="cap">Bun venit</div></div>
+      <div class="shot"><img src="app-dash.jpg" alt="Dashboard"><div class="cap">Dashboard</div></div>
+      <div class="shot"><img src="app-harta.jpg" alt="Harta"><div class="cap">Harta + POI-uri</div></div>
+      <div class="shot"><img src="app-poi.jpg" alt="Fișa locației"><div class="cap">Fișa locației</div></div>
+      <div class="shot"><img src="app-nav.jpg" alt="Navigator"><div class="cap">Navigator auto</div></div>
+      <div class="shot"><img src="app-fishid.jpg" alt="FishID"><div class="cap">FishID — Crap 84%</div></div>
+      <div class="shot"><img src="app-specii.jpg" alt="Specii"><div class="cap">42 de specii</div></div>
+      <div class="shot"><img src="app-reguli.jpg" alt="Reguli"><div class="cap">Reguli &amp; prohibiție</div></div>
+      <div class="shot"><img src="app-solunar.jpg" alt="Solunar"><div class="cap">Activitatea peștelui</div></div>
+      <div class="shot"><img src="app-permis.jpg" alt="Permis"><div class="cap">Permis &amp; AJVPS</div></div>
     </div>
 
     <div class="cat">Harta &amp; Navigare</div>

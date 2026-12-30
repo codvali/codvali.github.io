@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOYA Gospodar — ajutorul gospodarului adevărat</title>
+<meta name="description" content="VOYA Gospodar — fotografiezi planta sau solul și AI-ul îți spune instant: sănătoasă, trebuie udată sau trebuie tratată. Grădina, stupul, animalele, via și livada — un addon pentru fiecare. Offline, fără cont.">
+<meta property="og:title" content="VOYA Gospodar — pentru gospodarul adevărat">
+<meta property="og:description" content="Poza plantei → verdict instant în 3 culori: 🟢 sănătoasă · 🟡 sol uscat · 🔴 problemă. Addonuri pentru grădină, stup, animale, curte, vie și baltă.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://codvali.github.io/gospodar-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="gospodar-icon.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(160deg, #0d2812 0%, #071708 60%, #030b04 100%);
+    min-height: 100vh; color: #ecf4ec;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 40px; }
+  .logo { font-size: clamp(38px, 11vw, 60px); font-weight: 800; letter-spacing: 5px;
+          color: #eef7ee; text-align: center; }
+  .logo span { color: #4ade80; }
+  .tag { text-align: center; font-size: 15px; letter-spacing: 5px;
+         color: #8fd9a8; margin: 6px 0 40px; }
+  .desc { color: #b6c9b9; text-align: center; line-height: 1.65;
+          font-size: 16px; margin-bottom: 40px; }
+  .verdicts { display: grid; gap: 12px; margin: 30px 0; }
+  .v { border-radius: 14px; padding: 16px 18px; font-size: 15px; line-height: 1.5;
+       border: 1px solid; }
+  .v b { display: block; margin-bottom: 3px; font-size: 17px; }
+  .v.g { background: rgba(74,222,128,.10); border-color: rgba(74,222,128,.4); }
+  .v.g b { color: #86efac; }
+  .v.y { background: rgba(250,204,21,.09); border-color: rgba(250,204,21,.4); }
+  .v.y b { color: #fde047; }
+  .v.r { background: rgba(248,113,113,.09); border-color: rgba(248,113,113,.4); }
+  .v.r b { color: #fca5a5; }
+  .cat { color: #4ade80; font-size: 13px; font-weight: 700; letter-spacing: 3px;
+         margin: 30px 0 12px; text-transform: uppercase; }
+  .feats { display: grid; gap: 12px; }
+  .f { background: rgba(74,222,128,.07); border: 1px solid rgba(74,222,128,.2);
+       border-radius: 14px; padding: 14px 18px; font-size: 15px; line-height: 1.5; }
+  .f b { color: #a9ecc0; display: block; margin-bottom: 2px; }
+  .addons { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+            gap: 12px; }
+  .a { background: rgba(74,222,128,.07); border: 1px solid rgba(74,222,128,.2);
+       border-radius: 14px; padding: 16px 14px; text-align: center;
+       font-size: 14px; line-height: 1.4; }
+  .a .ico { font-size: 30px; display: block; margin-bottom: 8px; }
+  .a b { color: #a9ecc0; display: block; margin-bottom: 4px; }
+  .a .soon { color: #6c8370; font-size: 12px; }
+  .cta { text-align: center; margin: 48px 0 20px;
+         display: flex; flex-wrap: wrap; gap: 12px;
+         justify-content: center; align-items: center; }
+  .cta .note { flex-basis: 100%; }
+  .cta-top { text-align: center; margin: 10px 0 44px;
+             display: flex; flex-wrap: wrap; gap: 12px;
+             justify-content: center; }
+  .btn { display: inline-block; background: #1e8a4c; color: #fff;
+         font-weight: 700; font-size: 17px; padding: 15px 34px;
+         border-radius: 14px; text-decoration: none;
+         box-shadow: 0 6px 24px rgba(30,138,76,.35); }
+  .btn:hover { background: #26a35a; }
+  .btn-hero { font-size: 20px; padding: 18px 44px; border-radius: 16px;
+              animation: pulse 2.4s ease-in-out infinite; }
+  .btn-ghost { background: transparent; border: 2px solid #4ade80;
+               color: #a9ecc0; }
+  .btn-ghost:hover { background: rgba(74,222,128,.12); }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 6px 24px rgba(30,138,76,.35); }
+    50%     { box-shadow: 0 6px 40px rgba(74,222,128,.7); }
+  }
+  .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+                background: rgba(7,23,8,.92); backdrop-filter: blur(8px);
+                border-top: 1px solid rgba(74,222,128,.3);
+                text-align: center; padding: 10px 16px; }
+  .sticky-cta .btn { font-size: 15px; padding: 12px 28px; }
+  body { padding-bottom: 78px; }
+  .note { text-align: center; color: #6c8370; font-size: 13px; margin-top: 14px; }
+  .links { text-align: center; margin-top: 44px; }
+  .links a { color: #8fd9a8; text-decoration: none; margin: 0 14px;
+             font-size: 14px; border-bottom: 1px solid transparent; }
+  .links a:hover { border-color: #8fd9a8; }
+  .foot { margin-top: 48px; text-align: center; color: #3d5543;
+          font-size: 12px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo">VOYA <span>GOSPODAR</span></div>
+    <div class="tag">PENTRU GOSPODARUL ADEVĂRAT</div>
+    <p class="desc">
+      Fotografiezi frunza sau solul, iar AI-ul de pe telefon îți spune
+      pe loc ce e de făcut — <b style="color:#a9ecc0">gratuit, fără cont,
+      fără internet</b>. Prima unealtă e Grădina; apoi vin Stupul,
+      Animalele, Curtea, Via+Livada și Balta — fiecare addon e al tău
+      cu o plată mică, o singură dată.
+    </p>
+
+    <div class="cta-top" id="tester">
+      <a class="btn btn-hero" href="gospodar-tester.html">🌱 Devino tester — e gratis!</a>
+      <a class="btn btn-ghost" href="gospodar-privacy.html">Confidențialitate</a>
+      <div class="note" style="margin-top:12px">Beta pe Google Play — în pregătire,<br>
+      testerii intră primii când pornește.</div>
+    </div>
+
+    <div class="cat">Verdictul în 3 culori — „Cum e planta?"</div>
+    <div class="verdicts">
+      <div class="v g"><b>🟢 Sănătoasă</b>
+        Planta arată bine — nimic de făcut, verifici mâine.</div>
+      <div class="v y"><b>🟡 Sol uscat</b>
+        Pământul e uscat — trebuie udat, dimineața sau seara.</div>
+      <div class="v r"><b>🔴 Are o problemă</b>
+        Aplicația îți spune ce boală sau dăunător pare — mergi cu
+        diagnosticul la magazinul fitosanitar și alegi tratamentul.
+        <b>Nu recomandăm substanțe chimice</b> — diagnosticul e al tău,
+        tratamentul îl alegi cu specialistul.</div>
+    </div>
+
+    <div class="cat">AI care învață din grădina TA</div>
+    <div class="feats">
+      <div class="f"><b>🤖 Model pe telefon — merge fără internet</b>
+        Detecția rulează direct pe telefonul tău: în grădină, în solar,
+        la poartă — nu ai nevoie de semnal.</div>
+      <div class="f"><b>🍅 Culturile românești, prioritare</b>
+        Roșii, cartofi, ardei, viță-de-vie, măr, cireș și altele —
+        antrenat pe boli reale, nu pe poze de laborator străin.</div>
+      <div class="f"><b>📚 Fiecare confirmare îl face mai isteaț</b>
+        Confirmi verdictul → poza ta antrenează versiunea următoare.
+        Testerii construiesc modelul pentru grădinile României.</div>
+    </div>
+
+    <div class="cat">Umbrela VOYA Gospodar — addonuri</div>
+    <div class="addons">
+      <div class="a"><span class="ico">🌱</span><b>Grădina</b>
+        Detector plante + sol<br><span class="soon">primul — în lucru</span></div>
+      <div class="a"><span class="ico">🐝</span><b>Stupul</b>
+        Varroa + jurnal stup<br><span class="soon">în curând</span></div>
+      <div class="a"><span class="ico">🐄</span><b>Animale</b>
+        Evidență + vaccinuri<br><span class="soon">în curând</span></div>
+      <div class="a"><span class="ico">🐔</span><b>Curte</b>
+        Ouă, pasări, hrănit<br><span class="soon">în curând</span></div>
+      <div class="a"><span class="ico">🍇</span><b>Via + Livada</b>
+        Calendar tratamente<br><span class="soon">în curând</span></div>
+      <div class="a"><span class="ico">🐟</span><b>Balta</b>
+        Intersectare VOYA Fish<br><span class="soon">în curând</span></div>
+    </div>
+
+    <div class="cat">Filosofia aplicației</div>
+    <div class="feats">
+      <div class="f"><b>🔒 Datele tale rămân la tine</b>
+        Fără cont, fără tracking. Pozele din grădină nu părăsesc
+        telefonul decât dacă alegi tu să contribui la antrenare.</div>
+      <div class="f"><b>📴 Offline-first, by design</b>
+        Detecția funcționează în fundul grădinii, fără semnal și
+        fără date — exact acolo unde o folosești.</div>
+      <div class="f"><b>💚 Preț de România</b>
+        Baza e gratuită. Fiecare addon ~10-15 lei, plătit o dată —
+        sau „Gospodar Pro" cu totul inclus, ~40-50 lei pe an.</div>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="gospodar-tester.html">🌱 Devino tester</a>
+      <a class="btn btn-ghost" href="gospodar-privacy.html">Confidențialitate</a>
+      <div class="note">Beta pe Google Play — testerii primesc primii addonul Grădina.</div>
+    </div>
+    <div class="links">
+      <a href="gospodar-privacy.html">Confidențialitate</a>
+      <a href="mailto:condeivalentin2018@gmail.com?subject=VOYA%20Gospodar%20—%20contact&body=" target="_blank" rel="noopener">Contact</a>
+    </div>
+    <div class="foot">VOYA GOSPODAR · VOENSYS · Condei Valentin · 2026</div>
+  </div>
+
+  <div class="sticky-cta">
+    <a class="btn" href="gospodar-tester.html">🌱 Devino tester</a>
+  </div>
+</body>
+</html>

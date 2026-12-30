@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOYA Plants — Free unlimited plant ID, offline</title>
+<meta name="description" content="VOYA Plants — point the camera at a plant and get an instant ID, free and unlimited. Health check, care reminders and local disease alerts. Offline-first, no account, no subscription trap.">
+<meta property="og:title" content="VOYA Plants — the honest plant identifier">
+<meta property="og:description" content="Unlimited free plant ID on-device, health check, watering reminders and regional disease alerts. No account, no €30/year paywall.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-512.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(160deg, #0a1f14 0%, #06130c 60%, #030903 100%);
+    min-height: 100vh; color: #eaf2ec;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 40px; }
+  .hero { display: block; width: 100vw; max-width: 100vw; height: auto;
+          margin: -32px calc(50% - 50vw) 30px;
+          border: none; border-bottom: 1px solid rgba(74,190,120,.3);
+          box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+  .gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+         gap: 10px; margin: 4px 0 14px; }
+  .gal figure { margin: 0; border-radius: 12px; overflow: hidden;
+                border: 1px solid rgba(74,190,120,.22); position: relative; }
+  .gal img { width: 100%; height: 160px; object-fit: cover; display: block; }
+  .gal figcaption { position: absolute; left: 0; right: 0; bottom: 0;
+                    background: linear-gradient(transparent, rgba(4,14,8,.88));
+                    padding: 20px 10px 8px; font-size: 13px; font-weight: 700;
+                    color: #d8f5e2; }
+  .shots-wrap { position: relative; }
+  .arrow { position: absolute; top: 42%; transform: translateY(-50%); z-index: 5;
+           width: 40px; height: 40px; border-radius: 50%; border: none;
+           background: rgba(29,154,86,.9); color: #fff; font-size: 22px;
+           font-weight: 700; cursor: pointer; line-height: 1;
+           box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+  .arrow:hover { background: #26b568; }
+  .arrow-l { left: 2px; }
+  .arrow-r { right: 2px; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding: 6px 44px 14px;
+           scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+           scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .shot { flex: 0 0 200px; scroll-snap-align: start; }
+  .shot img { width: 100%; border-radius: 22px; display: block;
+              border: 2px solid rgba(74,190,120,.4);
+              box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .shot .cap { text-align: center; font-size: 13px; color: #baf0cf;
+               margin-top: 8px; font-weight: 600; }
+  .logo { font-size: clamp(40px, 12vw, 64px); font-weight: 800; letter-spacing: 6px;
+          color: #edf8f0; text-align: center; }
+  .logo span { color: #4ade80; }
+  .tag { text-align: center; font-size: 15px; letter-spacing: 5px;
+         color: #86e3a9; margin: 6px 0 40px; }
+  .desc { color: #aabfaf; text-align: center; line-height: 1.65;
+          font-size: 16px; margin-bottom: 40px; }
+  .cat { color: #4ade80; font-size: 13px; font-weight: 700; letter-spacing: 3px;
+         margin: 30px 0 12px; text-transform: uppercase; }
+  .feats { display: grid; gap: 12px; }
+  .f { background: rgba(74,190,120,.08); border: 1px solid rgba(74,190,120,.22);
+       border-radius: 14px; padding: 14px 18px; font-size: 15px; line-height: 1.5; }
+  .f b { color: #baf0cf; display: block; margin-bottom: 2px; }
+  .cta { text-align: center; margin: 48px 0 20px; }
+  .btn { display: inline-block; background: #1d9a56; color: #fff;
+         font-weight: 700; font-size: 17px; padding: 15px 34px;
+         border-radius: 14px; text-decoration: none;
+         box-shadow: 0 6px 24px rgba(29,154,86,.35); }
+  .btn:hover { background: #26b568; }
+  .btn-hero { font-size: 20px; padding: 18px 44px; border-radius: 16px;
+              animation: pulse 2.4s ease-in-out infinite; }
+  .btn-ghost { background: transparent; border: 2px solid #4ade80;
+               color: #baf0cf; }
+  .btn-ghost:hover { background: rgba(74,222,128,.12); }
+  .cta-top { text-align: center; margin: 10px 0 44px;
+             display: flex; flex-wrap: wrap; gap: 12px;
+             justify-content: center; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px;
+         justify-content: center; align-items: center; }
+  .cta .note { flex-basis: 100%; }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 6px 24px rgba(29,154,86,.35); }
+    50%     { box-shadow: 0 6px 40px rgba(74,222,128,.75); }
+  }
+  .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+                background: rgba(5,19,12,.92); backdrop-filter: blur(8px);
+                border-top: 1px solid rgba(74,190,120,.3);
+                text-align: center; padding: 10px 16px; }
+  .sticky-cta .btn { font-size: 15px; padding: 12px 28px; }
+  body { padding-bottom: 78px; }
+  .note { text-align: center; color: #6e7f74; font-size: 13px; margin-top: 14px; }
+  .links { text-align: center; margin-top: 44px; }
+  .links a { color: #86e3a9; text-decoration: none; margin: 0 14px;
+             font-size: 14px; border-bottom: 1px solid transparent; }
+  .links a:hover { border-color: #86e3a9; }
+  .foot { margin-top: 48px; text-align: center; color: #44504a;
+          font-size: 12px; letter-spacing: 1px; }
+  .price { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .price .f { flex: 1 1 300px; }
+  .price .num { font-size: 30px; font-weight: 800; color: #4ade80; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- TODO hero image (plants-hero.jpg) once we have app art -->
+    <div class="logo">VOYA <span>PLANTS</span></div>
+    <div class="tag">THE HONEST PLANT IDENTIFIER</div>
+    <p class="desc">
+      Point the camera at a plant → instant ID, <b style="color:#baf0cf">free
+      and unlimited</b>, running on your phone with no internet.
+      Health check, watering reminders and disease alerts for your region —
+      <b style="color:#baf0cf">no account, no cloud, no €30-a-year paywall</b>.
+      Made by people who keep plants alive, for people who try to.
+    </p>
+
+    <div class="cta-top" id="tester">
+      <a class="btn btn-hero" href="plants-tester.html">🌿 Become a tester — it's free!</a>
+      <a class="btn btn-ghost" href="plants-privacy.html">Privacy</a>
+      <div class="note" style="margin-top:12px">Beta on Google Play — 4 simple steps,<br>
+      install normally from the Play Store.</div>
+    </div>
+
+    <!-- TODO screenshots: plants-*.jpg once the app builds -->
+
+    <div class="cat">What it does</div>
+    <div class="feats">
+      <div class="f"><b>📷 Instant plant ID — free &amp; unlimited</b>
+        Photograph a leaf or the whole plant, the on-device AI model
+        gives you the top-3 species with confidence. No internet, no
+        account, no "3 identifications left this month". This is the
+        whole point: the ID everyone else charges for is free here.</div>
+      <div class="f"><b>🩺 Health check — "does it look sick?"</b>
+        The same photo flags possible trouble: pests, fungus, sunburn
+        or a thirsty pot. You get the verdict in plain English and
+        what kind of treatment to look for.</div>
+      <div class="f"><b>🌿 My Plants — collection &amp; schedule (Pro)</b>
+        Keep your plants in one place: watering and fertilizing
+        reminders tuned per species, history per plant, notes per photo.</div>
+      <div class="f"><b>⚠️ Regional disease alerts</b>
+        Late blight in your area? Powdery mildew weather this week?
+        Local weather + the disease model warn you before the balcony
+        tomatoes suffer — the feature the big apps simply don't have.</div>
+      <div class="f"><b>☠️ Toxicity check</b>
+        Basic toxicity info per species — know which plant is safe
+        around cats, dogs and toddlers.</div>
+      <div class="f"><b>📚 It trains from YOUR confirmations</b>
+        Confirm or correct a species → your photo trains the next
+        model version. Every tester makes the AI better.</div>
+    </div>
+
+    <div class="cat">Why not the big apps</div>
+    <div class="feats">
+      <div class="f"><b>💸 They sell you the ID. We give it away.</b>
+        The market leaders lock identification behind €25–30/year
+        subscriptions. Our identification is free, forever — because
+        knowing what plant you have shouldn't cost rent.</div>
+      <div class="f"><b>📴 Offline-first, by design</b>
+        The AI model runs on your phone. Identify a plant in the
+        garden, on a hike, in a shop — zero signal needed.</div>
+      <div class="f"><b>🔒 No account, no tracking</b>
+        Your photos never leave the phone unless you explicitly
+        send them to train the model. No email, no cloud gallery,
+        no ads following you around.</div>
+    </div>
+
+    <div class="cat">Fair pricing — pay once, or cheap yearly</div>
+    <div class="price">
+      <div class="f"><span class="num">FREE</span><b>Unlimited identification</b>
+        Plant ID + health check, forever. No trial, no credit card,
+        no dark patterns.</div>
+      <div class="f"><span class="num">€29</span><b>Pro — one time</b>
+        My Plants collection, care calendar, regional alerts and
+        history. Pay once, keep it for life — cheaper than one
+        year of the competition.</div>
+      <div class="f"><span class="num">€9–12</span><b>Pro — per year</b>
+        Prefer a subscription? Ours costs a third of theirs.
+        Never above €15 — that's the positioning.</div>
+    </div>
+
+    <div class="cat">Beta — test before launch</div>
+    <div class="feats">
+      <div class="f"><b>🧪 Google Play tester — 4 simple steps</b>
+        Send your Google account email → you're added to the official
+        list → you get the opt-in link → install normally from the
+        Play Store. Free, no strings — and your confirmations train
+        the AI.</div>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="plants-tester.html">🌿 Become a tester</a>
+      <a class="btn btn-ghost" href="plants-privacy.html">Privacy</a>
+      <div class="note">Beta on Google Play — your species confirmations train the AI.</div>
+    </div>
+    <div class="links">
+      <a href="plants-privacy.html">Privacy</a>
+      <a href="mailto:condeivalentin2018@gmail.com?subject=VOYA%20Plants%20—%20contact&body=" target="_blank" rel="noopener">Contact</a>
+    </div>
+    <div class="foot">VOYA PLANTS · VOENSYS · Condei Valentin · 2026</div>
+  </div>
+
+  <div class="sticky-cta">
+    <a class="btn" href="plants-tester.html">🌿 Become a tester</a>
+  </div>
+</body>
+</html>

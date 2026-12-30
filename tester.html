@@ -148,5 +148,16 @@
   <div class="sticky-cta">
     <a class="btn" href="mailto:condeivalentin2018@gmail.com?subject=Vreau%20sa%20devin%20tester%20VOYA%20Fish&body=Vreau%20sa%20devin%20tester%20VOYA%20Fish.%0A%0AContul%20Google%20din%20Play%20Store%20%28doar%20daca%20e%20ALTUL%20decat%20adresa%20din%20care%20trimit%29%3A%20%0A%0AEste%20totul%20pregatit%20%E2%80%94%20apasati%20doar%20TRIMITE%20si%20primiti%20linkul%20aplicatiei%20pe%20email%20in%20~5%20minute.%20Fara%20parole%2C%20fara%20cont%20nou%2C%20fara%20costuri." target="_blank" rel="noopener">🎣 Devino tester</a>
   </div>
+<script>
+// pe PC mailto nu are client -> deschidem Gmail direct in browser
+(function(){
+  var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if(mob) return;
+  var gmail="https://mail.google.com/mail/?view=cm&fs=1&to=condeivalentin2018@gmail.com"+
+    "&su="+encodeURIComponent("Vreau sa devin tester VOYA Fish")+
+    "&body="+encodeURIComponent("Vreau sa devin tester VOYA Fish.\n\nContul Google din Play Store (doar daca e ALTUL decat adresa din care trimit): \n\nEste totul pregatit — apasati doar TRIMITE si primiti linkul aplicatiei pe email in ~5 minute. Fara parole, fara cont nou, fara costuri.");
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){ a.href=gmail; });
+})();
+</script>
 </body>
 </html>

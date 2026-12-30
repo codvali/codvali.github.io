@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOYA Mushroom — Free unlimited mushroom ID, offline</title>
+<meta name="description" content="VOYA Mushroom — point the camera at a mushroom and get an instant ID, free and unlimited. Deadly lookalike alerts, offline-first — works in the forest where there's no signal. No account, no subscription trap.">
+<meta property="og:title" content="VOYA Mushroom — the honest mushroom identifier">
+<meta property="og:description" content="Unlimited free mushroom ID on-device, deadly lookalike alerts, works with zero signal in the forest. No account, no cloud, no subscription paywall.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-512.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(160deg, #241a10 0%, #17100a 60%, #0c0704 100%);
+    min-height: 100vh; color: #f5ebdd;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 40px; }
+  .hero { display: block; width: 100vw; max-width: 100vw; height: auto;
+          margin: -32px calc(50% - 50vw) 30px;
+          border: none; border-bottom: 1px solid rgba(224,122,63,.3);
+          box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+  .gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+         gap: 10px; margin: 4px 0 14px; }
+  .gal figure { margin: 0; border-radius: 12px; overflow: hidden;
+                border: 1px solid rgba(224,122,63,.22); position: relative; }
+  .gal img { width: 100%; height: 160px; object-fit: cover; display: block; }
+  .gal figcaption { position: absolute; left: 0; right: 0; bottom: 0;
+                    background: linear-gradient(transparent, rgba(18,11,6,.88));
+                    padding: 20px 10px 8px; font-size: 13px; font-weight: 700;
+                    color: #fbe8d2; }
+  .shots-wrap { position: relative; }
+  .arrow { position: absolute; top: 42%; transform: translateY(-50%); z-index: 5;
+           width: 40px; height: 40px; border-radius: 50%; border: none;
+           background: rgba(190,90,38,.9); color: #fff; font-size: 22px;
+           font-weight: 700; cursor: pointer; line-height: 1;
+           box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+  .arrow:hover { background: #e07a3f; }
+  .arrow-l { left: 2px; }
+  .arrow-r { right: 2px; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding: 6px 44px 14px;
+           scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+           scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .shot { flex: 0 0 200px; scroll-snap-align: start; }
+  .shot img { width: 100%; border-radius: 22px; display: block;
+              border: 2px solid rgba(224,122,63,.4);
+              box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .shot .cap { text-align: center; font-size: 13px; color: #f7cfa4;
+               margin-top: 8px; font-weight: 600; }
+  .logo { font-size: clamp(36px, 11vw, 60px); font-weight: 800; letter-spacing: 5px;
+          color: #faf0e0; text-align: center; }
+  .logo span { color: #e07a3f; }
+  .tag { text-align: center; font-size: 15px; letter-spacing: 5px;
+         color: #d7a86e; margin: 6px 0 40px; }
+  .desc { color: #c4b3a0; text-align: center; line-height: 1.65;
+          font-size: 16px; margin-bottom: 40px; }
+  .desc b { color: #f7cfa4; }
+  .warn-banner { border: 1px solid rgba(255,120,80,.5);
+                 background: rgba(255,90,50,.12); border-radius: 14px;
+                 padding: 14px 18px; font-size: 14px; line-height: 1.5;
+                 color: #ffd9c7; text-align: center; margin-bottom: 34px; }
+  .warn-banner b { color: #ffb59d; }
+  .cat { color: #e07a3f; font-size: 13px; font-weight: 700; letter-spacing: 3px;
+         margin: 30px 0 12px; text-transform: uppercase; }
+  .feats { display: grid; gap: 12px; }
+  .f { background: rgba(224,122,63,.08); border: 1px solid rgba(224,122,63,.22);
+       border-radius: 14px; padding: 14px 18px; font-size: 15px; line-height: 1.5; }
+  .f b { color: #f7cfa4; display: block; margin-bottom: 2px; }
+  .f.danger { border-color: rgba(255,120,80,.45);
+              background: rgba(255,90,50,.10); }
+  .f.danger b { color: #ffb59d; }
+  .cta { text-align: center; margin: 48px 0 20px; }
+  .btn { display: inline-block; background: #be5a26; color: #fff;
+         font-weight: 700; font-size: 17px; padding: 15px 34px;
+         border-radius: 14px; text-decoration: none;
+         box-shadow: 0 6px 24px rgba(190,90,38,.35); }
+  .btn:hover { background: #e07a3f; }
+  .btn-hero { font-size: 20px; padding: 18px 44px; border-radius: 16px;
+              animation: pulse 2.4s ease-in-out infinite; }
+  .btn-ghost { background: transparent; border: 2px solid #e07a3f;
+               color: #f7cfa4; }
+  .btn-ghost:hover { background: rgba(224,122,63,.12); }
+  .cta-top { text-align: center; margin: 10px 0 44px;
+             display: flex; flex-wrap: wrap; gap: 12px;
+             justify-content: center; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px;
+         justify-content: center; align-items: center; }
+  .cta .note { flex-basis: 100%; }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 6px 24px rgba(190,90,38,.35); }
+    50%     { box-shadow: 0 6px 40px rgba(224,122,63,.75); }
+  }
+  .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+                background: rgba(16,10,6,.92); backdrop-filter: blur(8px);
+                border-top: 1px solid rgba(224,122,63,.3);
+                text-align: center; padding: 10px 16px; }
+  .sticky-cta .btn { font-size: 15px; padding: 12px 28px; }
+  body { padding-bottom: 78px; }
+  .note { text-align: center; color: #8a7a68; font-size: 13px; margin-top: 14px; }
+  .links { text-align: center; margin-top: 44px; }
+  .links a { color: #d7a86e; text-decoration: none; margin: 0 14px;
+             font-size: 14px; border-bottom: 1px solid transparent; }
+  .links a:hover { border-color: #d7a86e; }
+  .foot { margin-top: 48px; text-align: center; color: #57493c;
+          font-size: 12px; letter-spacing: 1px; }
+  .price { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .price .f { flex: 1 1 300px; }
+  .price .num { font-size: 30px; font-weight: 800; color: #e07a3f; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- TODO hero image (mushroom-hero.jpg) once we have app art -->
+    <div class="logo">VOYA <span>MUSHROOM</span></div>
+    <div class="tag">THE HONEST MUSHROOM IDENTIFIER</div>
+    <p class="desc">
+      Point the camera at a mushroom → instant ID, <b>free and
+      unlimited</b>, running on your phone <b>with no internet</b>.
+      Deadly lookalike alerts, season calendar, offline forest maps —
+      <b>no account, no cloud, no subscription paywall</b>.
+      Made by people who forage, for people who forage.
+    </p>
+
+    <div class="warn-banner">
+      <b>⚠️ Safety first:</b> never eat a mushroom based on an app
+      identification — deadly lookalikes exist. The app warns you about
+      the famous dangerous pairs, but the final call is always yours.
+      When in doubt, throw it out.
+    </div>
+
+    <div class="cta-top" id="tester">
+      <a class="btn btn-hero" href="mushroom-tester.html">🍄 Become a tester — it's free!</a>
+      <a class="btn btn-ghost" href="mushroom-privacy.html">Privacy</a>
+      <div class="note" style="margin-top:12px">Beta on Google Play — 4 simple steps,<br>
+      install normally from the Play Store.</div>
+    </div>
+
+    <!-- TODO screenshots: mushroom-*.jpg once the app builds -->
+
+    <div class="cat">What it does</div>
+    <div class="feats">
+      <div class="f"><b>📷 Instant mushroom ID — free &amp; unlimited</b>
+        Photograph the cap and the gills, the on-device AI model
+        gives you the top-3 species with confidence. No internet, no
+        account, no "3 identifications left this month". This is the
+        whole point: the ID everyone else charges for is free here.</div>
+      <div class="f danger"><b>☠️ Deadly lookalike alert</b>
+        The feature that can save a life. "Looks like an edible
+        chanterelle — but could be a jack-o'-lantern" or "resembles
+        porcini, check it's not Satan's bolete". Death cap vs field
+        mushroom, false morel vs morel, funeral bell vs honey fungus —
+        the app flags the dangerous twins on every result.</div>
+      <div class="f"><b>📴 Works in the forest — no signal needed</b>
+        The AI model runs entirely on your phone. Deep in the woods
+        where PictureMushroom's cloud can't reach you, VOYA still
+        answers instantly. This isn't a feature — it's the whole
+        point of foraging.</div>
+      <div class="f"><b>🗺️ Offline forest maps</b>
+        Forest roads, trails and parking that work with zero signal —
+        mark your secret spots and find your way back.</div>
+      <div class="f"><b>🍂 Your finds — spots &amp; season (Pro)</b>
+        Save where you found what, per season. The map remembers your
+        porcini clearing and the chanterelle edge so you don't have to.</div>
+      <div class="f"><b>📚 It trains from YOUR confirmations</b>
+        Confirm or correct a species → your photo trains the next
+        model version. Every tester makes the AI better.</div>
+    </div>
+
+    <div class="cat">Why not the big apps</div>
+    <div class="feats">
+      <div class="f"><b>💸 They sell you the ID. We give it away.</b>
+        The market leaders lock identification behind subscriptions.
+        Our identification is free, forever — because knowing what you
+        found shouldn't cost rent.</div>
+      <div class="f"><b>📴 They need the cloud. Mushrooms don't care.</b>
+        Cloud-only apps die where mushrooms grow — under the canopy,
+        far from towers. Our model lives on your phone and works
+        everywhere your legs take you.</div>
+      <div class="f"><b>🔒 No account, no tracking</b>
+        Your photos never leave the phone unless you explicitly
+        send them to train the model. No email, no cloud gallery,
+        no ads following you around.</div>
+    </div>
+
+    <div class="cat">Fair pricing — pay once, or cheap yearly</div>
+    <div class="price">
+      <div class="f"><span class="num">FREE</span><b>Unlimited identification</b>
+        Mushroom ID + lookalike warnings, forever. No trial, no credit
+        card, no dark patterns.</div>
+      <div class="f"><span class="num">€29</span><b>Pro — one time</b>
+        Your finds map, season calendar and history. Pay once, keep it
+        for life — cheaper than one year of the competition.
+        Founder pricing: −50% for the first 10,000 users.</div>
+      <div class="f"><span class="num">€9–12</span><b>Pro — per year</b>
+        Prefer a subscription? Ours costs a fraction of theirs.
+        Never above €15 — that's the positioning.</div>
+    </div>
+
+    <div class="cat">Beta — test before launch</div>
+    <div class="feats">
+      <div class="f"><b>🧪 Google Play tester — 4 simple steps</b>
+        Send your Google account email → you're added to the official
+        list → you get the opt-in link → install normally from the
+        Play Store. Free, no strings — and your confirmations train
+        the AI before the foraging season.</div>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="mushroom-tester.html">🍄 Become a tester</a>
+      <a class="btn btn-ghost" href="mushroom-privacy.html">Privacy</a>
+      <div class="note">Beta on Google Play — your species confirmations train the AI.</div>
+    </div>
+    <div class="links">
+      <a href="mushroom-privacy.html">Privacy</a>
+      <a href="mailto:condeivalentin2018@gmail.com?subject=VOYA%20Mushroom%20—%20contact&body=" target="_blank" rel="noopener">Contact</a>
+    </div>
+    <div class="foot">VOYA MUSHROOM · VOENSYS · Condei Valentin · 2026</div>
+  </div>
+
+  <div class="sticky-cta">
+    <a class="btn" href="mushroom-tester.html">🍄 Become a tester</a>
+  </div>
+</body>
+</html>

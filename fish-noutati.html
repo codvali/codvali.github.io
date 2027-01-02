@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOYA Fish — Noutăți pe versiuni</title>
+<meta name="description" content="Evoluția VOYA Fish versiune cu versiune: batimetrie națională, catalog în creștere, FishID din ce în ce mai inteligent — totul offline.">
+<link rel="icon" type="image/png" href="icon-512.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(160deg, #0b2239 0%, #06121f 60%, #04080d 100%);
+    min-height: 100vh; color: #e8eef4;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  .logo { font-size: clamp(32px, 9vw, 48px); font-weight: 800; letter-spacing: 5px;
+          color: #eaf3fb; text-align: center; }
+  .logo span { color: #3fb0e8; }
+  .tag { text-align: center; font-size: 14px; letter-spacing: 4px;
+         text-transform: uppercase; color: #7fb8dd; margin: 6px 0 8px; }
+  .sub { text-align: center; color: #9fb8cc; font-size: 14px; margin-bottom: 34px; }
+  .ver {
+    background: rgba(15,45,72,.55); border: 1px solid rgba(62,139,196,.25);
+    border-radius: 16px; padding: 20px 22px; margin-bottom: 18px;
+  }
+  .ver.dev { border-style: dashed; border-color: rgba(63,176,232,.5);
+             background: rgba(31,124,196,.08); }
+  .ver h2 { font-size: 19px; color: #7fd4fa; margin-bottom: 4px; }
+  .ver h2 small { color: #9fb8cc; font-weight: 400; font-size: 13px; }
+  .ver .name { color: #5f93b8; font-size: 13px; margin-bottom: 10px; }
+  .ver ul { list-style: none; }
+  .ver li { padding: 5px 0 5px 2px; font-size: 14.5px; line-height: 1.5;
+            color: #d5e6f2; border-bottom: 1px dashed rgba(62,139,196,.12); }
+  .ver li:last-child { border-bottom: none; }
+  .badge { display: inline-block; background: #1f7cc4; color: #fff;
+           font-size: 11px; font-weight: 700; padding: 2px 9px;
+           border-radius: 20px; vertical-align: middle; margin-left: 8px; }
+  .badge.dev { background: #2a90d8; }
+  .links { text-align: center; margin-top: 30px; }
+  .links a { color: #7fd4fa; text-decoration: none; margin: 0 14px; font-size: 14px; }
+  .links a:hover { text-decoration: underline; }
+  .foot { text-align: center; color: #4d7188; font-size: 12px; margin-top: 34px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo">VOYA <span>FISH</span></div>
+    <div class="tag">Noutăți pe versiuni</div>
+    <div class="sub">Evoluția aplicației — fiecare versiune aduce ceva real.</div>
+
+    <div class="ver dev">
+      <h2>🚧 v1.4 <small>— în testare la testeri</small></h2>
+      <div class="name">ce urmează</div>
+      <ul>
+        <li>🧠 <b>FishID mult mai inteligent</b> — model re-antrenat, recunoaște corect aproape dublu față de prima versiune</li>
+        <li>📍 <b>„Trimite poziția mea"</b> — atingi punctul tău GPS și trimiți un link prietenilor; se deschide direct în VOYA Fish</li>
+        <li>🏞️ Zonă nouă: <b>Arieș — Turda / Câmpia Turzii</b></li>
+        <li>🎯 Înregistrarea traseului nu mai „alunecă" când stai pe loc (filtru anti-drift GPS)</li>
+        <li>➕ Mii de locații noi în catalog (date oficiale ANPA + haul nou)</li>
+      </ul>
+    </div>
+
+    <div class="ver">
+      <h2>🌊 v1.3 <small>— ianuarie 2027</small><span class="badge">curent</span></h2>
+      <div class="name">„Batimetrie națională"</div>
+      <ul>
+        <li>🌊 <b>Harta adâncimilor pe TOT cursul Dunării</b> (km 0–1075) — zone de adâncime din surse oficiale AFDJ</li>
+        <li>🌊 <b>Marea Neagră</b> pe coasta românească — 9.500+ contururi de adâncime (EMODnet)</li>
+        <li>📡 355 sondaje punctuale pe canalele din Deltă</li>
+        <li>📤 Trimiterea traseului GPS (GPX) către prieteni — reparată</li>
+        <li>🏅 Insigne noi în profilul pescarului</li>
+        <li>🗺️ Peste 22.800 de locații pe hartă: 830+ bălți, 2.300 lacuri, 4.600+ tronsoane de râuri, magazine de pescuit, cazări și restaurante lângă apă</li>
+      </ul>
+    </div>
+
+    <div class="ver">
+      <h2>📍 v1.2 <small>— ianuarie 2027</small></h2>
+      <div class="name">„Catalog mare"</div>
+      <ul>
+        <li>➕ <b>+787 bălți noi</b> — catalogul ajunge la 828 de bălți în toată țara</li>
+        <li>☎️ Sute de bălți cu telefon direct și prețuri actualizate</li>
+      </ul>
+    </div>
+
+    <div class="ver">
+      <h2>🔔 v1.1 <small>— decembrie 2026</small></h2>
+      <div class="name">„Alerte + Delta"</div>
+      <ul>
+        <li>🔔 <b>Alerte cote Dunăre</b> — prag per stație, notificare și rearmare automată</li>
+        <li>🗺️ <b>Batimetrie Delta Dunării</b> — 4.033 contururi de adâncime, offline</li>
+        <li>💬 Buton „Rezervă" cu SMS precompilat la bălțile cu telefon</li>
+        <li>🔍 Căutare sortată pe distanță („· N km")</li>
+        <li>📍 +12 bălți noi în catalog</li>
+      </ul>
+    </div>
+
+    <div class="ver">
+      <h2>🎣 v1.0 <small>— decembrie 2026</small></h2>
+      <div class="name">Lansarea</div>
+      <ul>
+        <li>🗺️ Hartă offline completă a României</li>
+        <li>🐟 Catalog de ape, bălți, magazine și servicii de pescuit</li>
+        <li>🧠 FishID — recunoaște peștele din poză, complet offline</li>
+        <li>🧭 Navigator auto + înregistrare trasee GPS cu export GPX</li>
+        <li>🌙 Alarme solunare și reguli legale pe specie</li>
+      </ul>
+    </div>
+
+    <div class="links">
+      <a href="fish.html">← Pagina aplicației</a>
+      <a href="fish-privacy.html">Confidențialitate</a>
+      <a href="mailto:condeivalentin2018@gmail.com?subject=VOYA%20Fish%20—%20contact">Contact</a>
+    </div>
+    <div class="foot">VOYA FISH · VOENSYS · Condei Valentin · 2027</div>
+  </div>
+</body>
+</html>
